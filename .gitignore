@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Docker
+**/data/
+**/node_modules/
+**/__pycache__/
+
+# Logs
+*.log
+
+# Python cache
+*.pyc
+*.pyo

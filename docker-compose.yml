@@ -1,19 +1,32 @@
-# docker-compose.yml
+version: '3.8'
+
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: backend
     ports:
       - "5000:5000"
     volumes:
-      - ./backend:/app
-    restart: unless-stopped
+      - ./backend/data:/app/data
+    networks:
+      - curd_network
+    restart: always
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: frontend
     ports:
       - "3000:3000"
-    volumes:
-      - ./frontend:/app
-    restart: unless-stopped
+    networks:
+      - curd_network
+    depends_on:
+      - backend
+    restart: always
+
+networks:
+  curd_network:
+    driver: bridge
